@@ -96,8 +96,19 @@ svg.i{width:18px;height:18px;flex:none}
 .chip.man{background:color-mix(in srgb,var(--ok) 16%,var(--surface));color:var(--ok);border-color:transparent}
 .chip.warn{background:color-mix(in srgb,var(--danger) 14%,var(--surface));color:var(--danger);border-color:transparent}
 .line .sub{font-weight:700;text-align:right;white-space:nowrap}
-.line .ctl{grid-column:1/-1;display:grid;grid-template-columns:auto 84px 1fr auto;gap:8px;align-items:center}
-.line .ctl.part{grid-template-columns:72px 1fr auto}
+.line .ctl{grid-column:1/-1;display:grid;grid-template-columns:62px 1fr 74px auto;gap:8px;align-items:end}
+.line .ctl label.mini{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;min-width:0}
+.line .dinfo{grid-column:1/-1;font-size:12.5px;color:var(--ok);font-weight:600}
+.ppnt{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.ppnt th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+.ppnt th:first-child,.ppnt td:first-child{text-align:left}
+.ppnt td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ppnt tr.t td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.ppn-wrap{overflow-x:auto}
+.basis{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:600;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 12px;font-size:13px;font-weight:700;min-height:38px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
 .line .ctl input{padding:8px 9px}
 .line .ctl .lbl{font-size:12px;color:var(--muted)}
 .xbtn{border:0;background:transparent;color:var(--danger);padding:6px;border-radius:6px;min-width:40px;min-height:40px}
@@ -195,10 +206,12 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
 .doc table.t .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .doc table.t .c{text-align:center}
 .doc table.t tfoot td{font-weight:700;border-bottom:0;border-top:1px solid var(--p-line)}
-.doc .tot{margin-left:auto;width:min(330px,100%);margin-top:12px;border-collapse:collapse}
-.doc .tot td{padding:3px 6px;font-variant-numeric:tabular-nums}
-.doc .tot td:last-child{text-align:right;white-space:nowrap}
-.doc .tot .g td{font-family:var(--display);font-size:17px;font-weight:700;border-top:2px solid var(--p-ink);background:var(--p-band)}
+.doc .tot{margin-left:auto;width:min(470px,100%);margin-top:12px;border-collapse:collapse}
+.doc .tot td{padding:4px 6px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;border-bottom:1px solid #e3e3e3}
+.doc .tot td:first-child{text-align:left}
+.doc .tot .hd td{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--p-muted);background:var(--p-band);border-bottom:1px solid var(--p-line)}
+.doc .tot .g td{font-family:var(--display);font-size:13px;font-weight:700;border-top:2px solid var(--p-ink);background:var(--p-band);border-bottom:0}
+.doc .tot .g td:last-child{font-size:17px}
 .doc .tot .m td{color:var(--p-muted);font-size:11px}
 .doc .terms{margin-top:14px;font-size:11px;color:var(--p-muted);white-space:pre-line;border-top:1px solid var(--p-line);padding-top:8px}
 .doc .sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;text-align:center;font-size:11.5px}
@@ -251,6 +264,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
 
   <div class="card">
     <div class="card-h"><h2>Jasa Perbaikan</h2><span class="tag" id="jobCount">0 item</span></div>
+    <div class="basis" id="basis-j"><span>Harga diinput:</span><div class="seg" role="group" aria-label="Dasar harga j"><button data-basis="j" data-v="1">Termasuk PPN</button><button data-basis="j" data-v="0">Sebelum PPN</button></div></div>
     <div class="lines" id="jobList"></div>
     <div class="actions row">
       <button class="btn pri" id="btnPick"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Pilih dari Pricelist</button>
@@ -261,6 +275,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
 
   <div class="card">
     <div class="card-h"><h2>Spare Part</h2><span class="tag" id="partCount">0 item</span></div>
+    <div class="basis" id="basis-p"><span>Harga diinput:</span><div class="seg" role="group" aria-label="Dasar harga p"><button data-basis="p" data-v="1">Termasuk PPN</button><button data-basis="p" data-v="0">Sebelum PPN</button></div></div>
     <div class="lines" id="partList"></div>
     <div class="actions row">
       <button class="btn" id="btnAddPart"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Tambah Part</button>
@@ -274,8 +289,6 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
       <div class="sum num" id="sumBox"></div>
       <hr class="sep">
       <div class="grid">
-        <label class="f"><span>Diskon jasa (%)</span><input type="number" id="f-discJ" min="0" max="100" step="0.5" inputmode="decimal"></label>
-        <label class="f"><span>Diskon part (%)</span><input type="number" id="f-discP" min="0" max="100" step="0.5" inputmode="decimal"></label>
         <label class="f"><span>Estimasi pengerjaan (hari)</span><input type="number" id="f-days" min="0" inputmode="numeric"></label>
         <label class="f full"><span>Catatan untuk pelanggan</span><textarea id="f-notes" placeholder="cth. Kerusakan tambahan akan diinformasikan setelah pembongkaran."></textarea></label>
       </div>
@@ -345,8 +358,8 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
         <label class="f"><span>Part pesan Jakarta (hari kerja)</span><input type="number" id="s-jkt" min="0" inputmode="numeric"></label>
         <label class="f"><span>Part pesan VOR (hari kerja)</span><input type="number" id="s-vor" min="0" inputmode="numeric"></label>
       </div>
-      <label class="switch"><input type="checkbox" id="s-jinc"><span><b>Harga jasa sudah termasuk PPN</b><br><span class="note">Harga di pricelist (kolom kuning) sudah termasuk PPN 11%. Biarkan tercentang.</span></span></label>
-      <label class="switch"><input type="checkbox" id="s-pinc"><span><b>Harga part sudah termasuk PPN</b><br><span class="note">Matikan bila harga part yang diinput belum termasuk PPN, maka PPN ditambahkan otomatis.</span></span></label>
+      <label class="switch"><input type="checkbox" id="s-jinc"><span><b>Default estimasi baru: harga jasa termasuk PPN</b><br><span class="note">Pricelist (kolom kuning) sudah termasuk PPN 11%. Bisa diubah per estimasi di kartu Jasa (mis. asuransi minta harga sebelum PPN).</span></span></label>
+      <label class="switch"><input type="checkbox" id="s-pinc"><span><b>Default estimasi baru: harga part termasuk PPN</b><br><span class="note">Bisa diubah per estimasi di kartu Spare Part. Bila sebelum PPN, PPN 11% ditambahkan otomatis.</span></span></label>
       <label class="f"><span>Syarat &amp; ketentuan (tampil di cetakan &amp; WA)</span><textarea id="s-terms" rows="4"></textarea></label>
     </div>
   </div>
@@ -490,7 +503,7 @@ function newEst(){
   let lm = LS.get(K.model, ''); if(typeof lm !== 'string') lm = '';
   const sheetNo = gsOn();
   const e = { id: uid(), no: sheetNo ? 'DRAFT' : nextNo(), noFinal: !sheetNo, date: today(), veh: lm, brand:'', ref:'', model:'', type:'', plate:'', color:'', year:'', vin:'', km:'',
-    cname:'', cwa:'', payer:'Pribadi', ins:'', sa: S.sa || '', jobs: [], parts: [], discJ: 0, discP: 0, days:'', notes:'', status:'draft', saved:false, updated: Date.now() };
+    cname:'', cwa:'', payer:'Pribadi', ins:'', sa: S.sa || '', jinc: !!S.jinc, pinc: !!S.pinc, jobs: [], parts: [], discJ: 0, discP: 0, days:'', notes:'', status:'draft', saved:false, updated: Date.now() };
   e.model = priceCol(e); return e;
 }
 
@@ -507,6 +520,9 @@ const vehBy = n => VEH.find(v => v.n === n);
 function migrate(e){
   if(e.veh === undefined){ const v = (e.model === '' || e.model == null) ? null : VEH.find(x => x.m === +e.model); e.veh = v ? v.n : ''; }
   if(e.brand === undefined) e.brand = ''; if(e.ref === undefined) e.ref = '';
+  if(e.jinc === undefined) e.jinc = !!S.jinc; if(e.pinc === undefined) e.pinc = !!S.pinc;
+  if(+e.discJ){ (e.jobs || []).forEach(j => { if(j.disc == null) j.disc = +e.discJ; }); e.discJ = 0; }
+  if(+e.discP){ (e.parts || []).forEach(p => { if(p.disc == null) p.disc = +e.discP; }); e.discP = 0; }
   return e;
 }
 function ordInfo(k){
@@ -531,29 +547,43 @@ function priceCol(e){ const v = vehBy(e.veh === NON ? e.ref : e.veh); return v ?
 // ---------- pricelist access ----------
 const ITEMS = PL.items.map((it, i) => ({ i, code: it[0], name: it[1], sec: it[2] || 'Lainnya', kc: it[3], gc: it[4] }));
 const SECS = [...new Set(ITEMS.map(x => x.sec))];
-function plPrice(idx, kind, model){ const it = ITEMS[idx]; if(!it || model === '' || model == null) return 0; return (kind === 'gc' ? it.gc : it.kc)[model] || 0; }
+function plRaw(idx, kind, model){ const it = ITEMS[idx]; if(!it || model === '' || model == null) return 0; return (kind === 'gc' ? it.gc : it.kc)[model] || 0; }
+function jInc(e = E){ return e.jinc === undefined ? !!S.jinc : !!e.jinc; }
+function pInc(e = E){ return e.pinc === undefined ? !!S.pinc : !!e.pinc; }
+const R1 = () => 1 + (+S.ppn || 0) / 100;
+function toBasis(v, incl){ return incl ? v : Math.round(v / R1()); }          // pricelist sudah termasuk PPN
+function plPrice(idx, kind, model){ return toBasis(plRaw(idx, kind, model), jInc()); }
+function cjPrice(x){ const inc = x.inc === undefined ? true : !!x.inc; const v = +x.price || 0;
+  return inc === jInc() ? v : (jInc() ? Math.round(v * R1()) : Math.round(v / R1())); }
+function basisLabel(incl){ return incl ? 'termasuk PPN' : 'sebelum PPN'; }
 
 // ---------- calculations ----------
-function calc(e){
-  const r = S.ppn / 100;
-  const sj = e.jobs.reduce((a, j) => a + (j.qty || 0) * (j.price || 0), 0);
-  const sp = e.parts.reduce((a, p) => a + (p.qty || 0) * (p.price || 0), 0);
-  const dj = Math.round(sj * Math.min(100, Math.max(0, e.discJ || 0)) / 100);
-  const dp = Math.round(sp * Math.min(100, Math.max(0, e.discP || 0)) / 100);
-  const nj = sj - dj, np = sp - dp;
-  const addJ = S.jinc ? 0 : Math.round(nj * r);
-  const addP = S.pinc ? 0 : Math.round(np * r);
-  const incl = (S.jinc ? nj - nj / (1 + r) : 0) + (S.pinc ? np - np / (1 + r) : 0);
-  const total = nj + np + addJ + addP;
-  return { sj, sp, dj, dp, nj, np, addPPN: addJ + addP, inclPPN: Math.round(incl), total };
+function lineAmt(x){ const g = (x.qty || 0) * (x.price || 0); const d = Math.round(g * Math.min(100, Math.max(0, +x.disc || 0)) / 100); return { g, d, n: g - d }; }
+function pct(v){ return String(+v || 0).replace('.', ',') + '%'; }
+function ppnSplit(net, incl, r){
+  if(incl){ const dpp = Math.round(net / (1 + r)); return { dpp, ppn: net - dpp, tot: net }; }
+  const ppn = Math.round(net * r); return { dpp: net, ppn, tot: net + ppn };
 }
+function calc(e){
+  const r = (+S.ppn || 0) / 100;
+  let sj = 0, dj = 0, sp = 0, dp = 0;
+  e.jobs.forEach(x => { const a = lineAmt(x); sj += a.g; dj += a.d; });
+  e.parts.forEach(x => { const a = lineAmt(x); sp += a.g; dp += a.d; });
+  const nj = sj - dj, np = sp - dp;
+  const JI = jInc(e), PI = pInc(e);
+  const J = ppnSplit(nj, JI, r), P = ppnSplit(np, PI, r);
+  return { sj, sp, dj, dp, nj, np,
+    dppJ: J.dpp, ppnJ: J.ppn, totJ: J.tot, dppP: P.dpp, ppnP: P.ppn, totP: P.tot, dpp: J.dpp + P.dpp, ppn: J.ppn + P.ppn,
+    addPPN: (JI ? 0 : J.ppn) + (PI ? 0 : P.ppn), inclPPN: (JI ? J.ppn : 0) + (PI ? P.ppn : 0), total: J.tot + P.tot };
+}
+function ppnRows(c){ return [['Jasa', c.dppJ, c.ppnJ, c.totJ], ['Spare Part', c.dppP, c.ppnP, c.totP], ['Total', c.dpp, c.ppn, c.total]]; }
 
 // ---------- persist ----------
 function saveDraft(){ E.updated = Date.now(); LS.set(K.draft, E); }
 function saveSettings(){ LS.set(K.set, S); }
 
 // ---------- render: form fields ----------
-const FIELDS = ['type','plate','color','year','vin','km','cname','cwa','payer','ins','date','sa','discJ','discP','days','notes'];
+const FIELDS = ['type','plate','color','year','vin','km','cname','cwa','payer','ins','date','sa','days','notes'];
 function fillModelSelect(){
   const toy = VEH.filter(v => !/^(Toyota Built|Lexus)/.test(v.n)), oth = VEH.filter(v => /^(Toyota Built|Lexus)/.test(v.n));
   const opts = list => list.map(v => `<option value="${esc(v.n)}">${esc(v.n)}</option>`).join('');
@@ -573,7 +603,6 @@ function loadForm(){
   migrate(E); E.model = priceCol(E);
   $('#f-veh').value = E.veh || ''; $('#f-brand').value = E.brand || ''; $('#f-ref').value = E.ref || ''; vehUI();
   FIELDS.forEach(f => { const el = $('#f-' + f); if(el) el.value = E[f] ?? ''; });
-  if(!E.discJ) $('#f-discJ').value = ''; if(!E.discP) $('#f-discP').value = '';
   $('#insWrap').hidden = E.payer !== 'Asuransi';
   renderAll();
 }
@@ -617,12 +646,13 @@ function renderJobs(){
     }
     return `<div class="line">
       <div class="nm">${n+1}. ${esc(j.name)}</div>
-      <div class="sub num">${rp(j.qty * j.price)}</div>
+      <div class="sub num">${rp(lineAmt(j).n)}</div>
       <div class="meta">${chips.join('')}</div><div></div>
+      <div class="dinfo" ${lineAmt(j).d ? '' : 'hidden'}>${dinfo(j)}</div>
       <div class="ctl">
-        <span class="lbl">Qty</span>
-        <input type="number" min="1" step="1" inputmode="numeric" value="${j.qty}" data-act="jqty" data-id="${j.id}" aria-label="Qty">
-        <input type="text" inputmode="numeric" value="${nfmt(j.price)}" data-act="jprice" data-id="${j.id}" aria-label="Harga jasa">
+        <label class="mini"><span>Qty</span><input type="number" min="1" step="1" inputmode="numeric" value="${j.qty}" data-act="jqty" data-id="${j.id}"></label>
+        <label class="mini"><span>Harga jasa</span><input type="text" inputmode="numeric" value="${nfmt(j.price)}" data-act="jprice" data-id="${j.id}"></label>
+        <label class="mini"><span>Disc %</span><input type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${+j.disc ? j.disc : ''}" placeholder="0" data-act="jdisc" data-id="${j.id}"></label>
         <button class="xbtn" data-act="jdel" data-id="${j.id}" aria-label="Hapus jasa"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
       </div></div>`;
   }).join('');
@@ -640,11 +670,17 @@ function bindJobs(){
     const el = e.target; const j = E.jobs.find(x => x.id === el.dataset.id); if(!j) return;
     if(el.dataset.act === 'jqty') j.qty = Math.max(0, parseInt(el.value, 10) || 0);
     if(el.dataset.act === 'jprice'){ j.price = pnum(el.value); if(j.src === 'pl') j.ovr = j.price !== plPrice(j.ref, j.kind, E.model); }
-    saveDraft(); updateLineSub(el, j.qty * j.price); renderSummary();
+    if(el.dataset.act === 'jdisc') j.disc = Math.min(100, Math.max(0, pdec(el.value)));
+    saveDraft(); updateLine(el, j); renderSummary();
   });
   box.addEventListener('change', e => { if(e.target.dataset.act === 'jprice' || e.target.dataset.act === 'jqty') renderJobs(); });
 }
-function updateLineSub(el, v){ const line = el.closest('.line'); if(line) line.querySelector('.sub').textContent = rp(v); }
+function dinfo(x){ const a = lineAmt(x); return a.d ? 'Disc ' + pct(x.disc) + ': −' + rp(a.d) + ' (dari ' + rp(a.g) + ')' : ''; }
+function updateLine(el, x){
+  const line = el.closest('.line'); if(!line) return;
+  line.querySelector('.sub').textContent = rp(lineAmt(x).n);
+  const d = line.querySelector('.dinfo'); if(d){ d.textContent = dinfo(x); d.hidden = !lineAmt(x).d; }
+}
 
 // ---------- render: parts ----------
 function renderParts(){
@@ -653,13 +689,15 @@ function renderParts(){
   if(!E.parts.length){ box.innerHTML = '<div class="empty">Belum ada spare part. Tekan <b>Tambah Part</b> untuk input nama, qty dan harga.</div>'; return; }
   box.innerHTML = E.parts.map((p, n) => `<div class="line">
       <input type="text" value="${esc(p.name)}" placeholder="Nama part" data-act="pname" data-id="${p.id}" aria-label="Nama part" style="font-weight:600">
-      <div class="sub num" style="align-self:center">${rp(p.qty * p.price)}</div>
+      <div class="sub num" style="align-self:center">${rp(lineAmt(p).n)}</div>
       <input type="text" value="${esc(p.no)}" placeholder="No. part (opsional)" data-act="pno" data-id="${p.id}" aria-label="Nomor part" style="font-size:14px"><div></div>
       <select data-act="pord" data-id="${p.id}" aria-label="Tipe pemesanan part" class="ord ord-${ordInfo(p.order).k}" style="grid-column:1/-1">
         ${['ready','jkt','vor'].map(k => `<option value="${k}" ${ordInfo(p.order).k===k?'selected':''}>${esc(ordText(k))}</option>`).join('')}</select>
-      <div class="ctl part">
-        <input type="number" min="1" step="1" inputmode="numeric" value="${p.qty}" data-act="pqty" data-id="${p.id}" aria-label="Jumlah">
-        <input type="text" inputmode="numeric" value="${p.price ? nfmt(p.price) : ''}" placeholder="Harga satuan" data-act="pprice" data-id="${p.id}" aria-label="Harga satuan">
+      <div class="dinfo" ${lineAmt(p).d ? '' : 'hidden'}>${dinfo(p)}</div>
+      <div class="ctl">
+        <label class="mini"><span>Qty</span><input type="number" min="1" step="1" inputmode="numeric" value="${p.qty}" data-act="pqty" data-id="${p.id}"></label>
+        <label class="mini"><span>Harga satuan</span><input type="text" inputmode="numeric" value="${p.price ? nfmt(p.price) : ''}" placeholder="0" data-act="pprice" data-id="${p.id}"></label>
+        <label class="mini"><span>Disc %</span><input type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${+p.disc ? p.disc : ''}" placeholder="0" data-act="pdisc" data-id="${p.id}"></label>
         <button class="xbtn" data-act="pdel" data-id="${p.id}" aria-label="Hapus part"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
       </div></div>`).join('');
 }
@@ -676,8 +714,9 @@ function bindParts(){
     if(a === 'pno') p.no = el.value;
     if(a === 'pqty') p.qty = Math.max(0, parseInt(el.value, 10) || 0);
     if(a === 'pprice') p.price = pnum(el.value);
+    if(a === 'pdisc') p.disc = Math.min(100, Math.max(0, pdec(el.value)));
     if(a === 'pord'){ p.order = el.value; el.className = 'ord ord-' + el.value; }
-    saveDraft(); if(a !== 'pord') updateLineSub(el, p.qty * p.price); renderSummary();
+    saveDraft(); if(a !== 'pord') updateLine(el, p); renderSummary();
   });
   box.addEventListener('change', e => { if(e.target.dataset.act === 'pord'){ const p = E.parts.find(x => x.id === e.target.dataset.id); if(p){ p.order = e.target.value; e.target.className = 'ord ord-' + p.order; saveDraft(); renderSummary(); } }
     if(e.target.dataset.act === 'pprice') e.target.value = e.target.value ? nfmt(pnum(e.target.value)) : ''; });
@@ -688,16 +727,17 @@ function renderSummary(){
   const c = calc(E);
   const rows = [];
   rows.push(`<div class="r"><span>Jasa perbaikan</span><span>${rp(c.sj)}</span></div>`);
-  if(c.dj) rows.push(`<div class="r muted"><span>Diskon jasa ${E.discJ}%</span><span>− ${rp(c.dj)}</span></div>`);
+  if(c.dj) rows.push(`<div class="r muted"><span>Diskon jasa</span><span>− ${rp(c.dj)}</span></div>`);
   rows.push(`<div class="r"><span>Spare part</span><span>${rp(c.sp)}</span></div>`);
-  if(c.dp) rows.push(`<div class="r muted"><span>Diskon part ${E.discP}%</span><span>− ${rp(c.dp)}</span></div>`);
-  if(c.addPPN) rows.push(`<div class="r"><span>PPN ${S.ppn}%${S.jinc ? ' (part)' : S.pinc ? ' (jasa)' : ''}</span><span>${rp(c.addPPN)}</span></div>`);
+  if(c.dp) rows.push(`<div class="r muted"><span>Diskon part</span><span>− ${rp(c.dp)}</span></div>`);
+  rows.push(`<div class="ppn-wrap"><table class="ppnt num"><thead><tr><th></th><th>Sebelum PPN</th><th>PPN ${S.ppn}%</th><th>Termasuk PPN</th></tr></thead><tbody>` +
+    ppnRows(c).map((r, i) => `<tr class="${i === 2 ? 't' : ''}"><td>${r[0]}</td><td>${nfmt(r[1])}</td><td>${nfmt(r[2])}</td><td>${nfmt(r[3])}</td></tr>`).join('') + `</tbody></table></div>`);
   rows.push(`<div class="r total"><span>TOTAL</span><span>${rp(c.total)}</span></div>`);
-  if(c.inclPPN) rows.push(`<div class="r muted"><span>Sudah termasuk PPN ${S.ppn}% sebesar</span><span>${rp(c.inclPPN)}</span></div>`);
+  rows.push(`<div class="r muted"><span>Harga jasa diinput ${basisLabel(jInc())} · harga part diinput ${basisLabel(pInc())}</span><span></span></div>`);
   const eta = partETA();
   if(eta) rows.push(`<div class="r muted" style="margin-top:6px"><span>Part: ${eta.cnt.ready} ready · ${eta.cnt.jkt} pesan Jakarta · ${eta.cnt.vor} VOR</span><span></span></div><div class="r" style="font-size:14px"><b>${esc(etaLine())}</b></div>`);
   $('#sumBox').innerHTML = rows.join('');
-  $('#subJ').textContent = rp(c.sj); $('#subP').textContent = rp(c.sp);
+  $('#subJ').textContent = rp(c.nj); $('#subP').textContent = rp(c.np);
   $('#dockTotal').textContent = rp(c.total);
   updateWA();
 }
@@ -705,7 +745,33 @@ function renderHeader(){
   $('#hdrNo').textContent = numLabel(E);
   $('#estDateTag').textContent = fdate(E.date) + (E.saved ? ' · tersimpan' : ' · draft');
 }
-function renderAll(){ renderHeader(); renderJobs(); renderParts(); renderSummary(); }
+function renderBasis(){
+  document.querySelectorAll('[data-basis]').forEach(b => { const inc = b.dataset.basis === 'j' ? jInc() : pInc(); b.classList.toggle('on', (b.dataset.v === '1') === inc); });
+}
+function renderAll(){ renderHeader(); renderBasis(); renderJobs(); renderParts(); renderSummary(); }
+function setBasis(k, inc, convert){
+  const r = R1();
+  const list = k === 'j' ? E.jobs : E.parts;
+  if(k === 'j') E.jinc = inc; else E.pinc = inc;
+  list.forEach(x => {
+    if(k === 'j' && x.src === 'pl' && !x.ovr){ x.price = plPrice(x.ref, x.kind, E.model); return; }
+    if(convert && x.price) x.price = inc ? Math.round(x.price * r) : Math.round(x.price / r);
+  });
+  saveDraft(); renderAll();
+  toast((k === 'j' ? 'Harga jasa' : 'Harga part') + ' sekarang ' + basisLabel(inc));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-basis]'); if(!b) return;
+  const k = b.dataset.basis, inc = b.dataset.v === '1';
+  if(inc === (k === 'j' ? jInc() : pInc())) return;
+  const list = k === 'j' ? E.jobs : E.parts;
+  const typed = list.filter(x => x.price && !(k === 'j' && x.src === 'pl' && !x.ovr));
+  if(!typed.length){ setBasis(k, inc, false); return; }
+  const what = k === 'j' ? 'jasa' : 'part';
+  formSheet('Ubah ke harga ' + basisLabel(inc), `<p style="margin:4px 0 10px">Ada ${typed.length} harga ${what} yang sudah diisi manual. Apa yang dilakukan dengan angkanya?</p>
+    <p class="note" style="margin:0">${k === 'j' ? 'Harga dari pricelist otomatis disesuaikan. ' : ''}<b>Konversi</b>: angka ${inc ? 'dikali' : 'dibagi'} ${String(R1()).replace('.', ',')} sehingga total tetap sama.<br><b>Biarkan</b>: angka tidak berubah, hanya dianggap ${basisLabel(inc)}.</p>`,
+    [{ label:'Biarkan angka', fn:() => setBasis(k, inc, false) }, { label:'Konversi harga', cls:'pri', fn:() => setBasis(k, inc, true) }]);
+});
 
 // ---------- WhatsApp text ----------
 function modelName(e = E){
@@ -732,29 +798,33 @@ function waText(forSA){
   if(E.km) L.push('KM        : ' + E.km);
   L.push('Pembayaran: ' + E.payer + (E.payer === 'Asuransi' && E.ins ? ' (' + E.ins + ')' : ''));
   L.push('');
-  L.push('*A. JASA PERBAIKAN*');
+  L.push('*A. JASA PERBAIKAN* _(harga ' + basisLabel(jInc()) + ')_');
   if(!E.jobs.length) L.push('-');
   E.jobs.forEach((j, n) => {
     L.push((n+1) + '. ' + j.name + ' [' + kindLabel(j.kind) + ']');
-    L.push('    ' + (j.qty > 1 ? j.qty + ' x ' + rp(j.price) + ' = ' : '') + rp(j.qty * j.price));
+    const a = lineAmt(j);
+    L.push('    ' + (j.qty > 1 ? j.qty + ' x ' + rp(j.price) + ' = ' : '') + rp(a.g) + (a.d ? ' - disc ' + pct(j.disc) + ' = ' + rp(a.n) : ''));
   });
-  L.push('Subtotal Jasa: *' + rp(c.sj) + '*');
-  if(c.dj) L.push('Diskon Jasa ' + E.discJ + '%: -' + rp(c.dj));
+  L.push('Subtotal Jasa: *' + rp(c.nj) + '*' + (c.dj ? ' (diskon ' + rp(c.dj) + ')' : ''));
   L.push('');
-  L.push('*B. SPARE PART*');
+  L.push('*B. SPARE PART* _(harga ' + basisLabel(pInc()) + ')_');
   if(!E.parts.length) L.push('-');
   E.parts.forEach((p, n) => {
     L.push((n+1) + '. ' + (p.name || '(tanpa nama)') + (p.no ? ' (' + p.no + ')' : ''));
-    L.push('    ' + p.qty + ' x ' + rp(p.price) + ' = ' + rp(p.qty * p.price));
+    const a = lineAmt(p);
+    L.push('    ' + p.qty + ' x ' + rp(p.price) + ' = ' + rp(a.g) + (a.d ? ' - disc ' + pct(p.disc) + ' = ' + rp(a.n) : ''));
     L.push('    _' + ordText(p.order) + '_');
   });
-  L.push('Subtotal Part: *' + rp(c.sp) + '*');
+  L.push('Subtotal Part: *' + rp(c.np) + '*' + (c.dp ? ' (diskon ' + rp(c.dp) + ')' : ''));
   if(etaLine()) L.push(etaLine());
-  if(c.dp) L.push('Diskon Part ' + E.discP + '%: -' + rp(c.dp));
-  if(c.addPPN) L.push('PPN ' + S.ppn + '%: ' + rp(c.addPPN));
   L.push('');
-  L.push('*TOTAL ESTIMASI: ' + rp(c.total) + '*');
-  if(c.inclPPN) L.push('_(sudah termasuk PPN ' + S.ppn + '%)_');
+  L.push('*RINCIAN PPN ' + S.ppn + '%*');
+  L.push('Jasa : ' + rp(c.dppJ) + ' + PPN ' + rp(c.ppnJ) + ' = ' + rp(c.totJ));
+  L.push('Part : ' + rp(c.dppP) + ' + PPN ' + rp(c.ppnP) + ' = ' + rp(c.totP));
+  L.push('Total sebelum PPN: ' + rp(c.dpp));
+  L.push('Total PPN ' + S.ppn + '%: ' + rp(c.ppn));
+  L.push('');
+  L.push('*TOTAL ESTIMASI (termasuk PPN): ' + rp(c.total) + '*');
   if(E.days) L.push('Estimasi pengerjaan: ' + E.days + ' hari kerja');
   if(S.valid) L.push('Berlaku s/d: ' + fdate(addDays(E.date, +S.valid)));
   if(E.notes){ L.push(''); L.push('Catatan: ' + E.notes); }
@@ -810,41 +880,44 @@ async function buildPDF(){
     doc.setFontSize(8.8); doc.setFont('helvetica', 'normal'); doc.setTextColor(105); doc.text(k, x, yy);
     const t = doc.splitTextToSize(String(v), 56); doc.setTextColor(20); doc.setFont('helvetica', k === 'No. Polisi' ? 'bold' : 'normal'); doc.text(t, x + 30, yy); yy += 4.6 * Math.max(1, t.length); }); return yy; };
   y = Math.max(col(L, M), col(R, W / 2 + 3)) + 3;
-  const sec = t => { if(y > H - 40){ doc.addPage(); y = 18; } doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(t, M, y); y += 2; };
+  const sec = (t, sub) => { if(y > H - 40){ doc.addPage(); y = 18; } doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor(...NAVY); doc.text(t, M, y);
+    if(sub){ const w = doc.getTextWidth(t); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.3); doc.setTextColor(110); doc.text(sub, M + w + 2, y); } y += 2; };
   const base = { theme:'plain', margin:{ left:M, right:M }, styles:{ font:'helvetica', fontSize:8.5, cellPadding:1.7, textColor:20, lineColor:[222,222,222], lineWidth:{ bottom:0.2 }, valign:'top' },
     headStyles:{ fillColor:[238,242,246], fontStyle:'bold', fontSize:7.8, textColor:30 }, footStyles:{ fontStyle:'bold', lineWidth:{ top:0.3 }, lineColor:[140,140,140] } };
   const align = (map) => d => { if(d.section === 'foot'){ d.cell.styles.halign = 'right'; return; } const a = map[d.column.index]; if(a) d.cell.styles.halign = a; };
-  sec('A. JASA PERBAIKAN');
+  const dJ = E.jobs.some(x => +x.disc), dP = E.parts.some(x => +x.disc);
+  sec('A. JASA PERBAIKAN', '(harga ' + basisLabel(jInc()) + ')');
   doc.autoTable(Object.assign({}, base, { startY:y,
-    head:[['No', 'Uraian Pekerjaan', 'Jenis', 'Qty', 'Harga (Rp)', 'Jumlah (Rp)']],
-    body: E.jobs.length ? E.jobs.map((j, n) => [n + 1, j.name, kindLabel(j.kind), j.qty, nfmt(j.price), nfmt(j.qty * j.price)]) : [['', '-', '', '', '', '']],
-    foot:[[{ content:'Subtotal Jasa', colSpan:5, styles:{ halign:'right' } }, nfmt(c.sj)]],
-    columnStyles:{ 0:{ cellWidth:9 }, 2:{ cellWidth:14 }, 3:{ cellWidth:10 }, 4:{ cellWidth:26 }, 5:{ cellWidth:28 } },
-    didParseCell: align({ 0:'center', 2:'center', 3:'center', 4:'right', 5:'right' }) }));
+    head:[['No', 'Uraian Pekerjaan', 'Jenis', 'Qty', 'Harga (Rp)'].concat(dJ ? ['Disc.'] : [], ['Jumlah (Rp)'])],
+    body: E.jobs.length ? E.jobs.map((j, n) => [n + 1, j.name, kindLabel(j.kind), j.qty, nfmt(j.price)].concat(dJ ? [+j.disc ? pct(j.disc) : '-'] : [], [nfmt(lineAmt(j).n)])) : [['', '-', '', '', ''].concat(dJ ? [''] : [], [''])],
+    foot:[[{ content:'Subtotal Jasa', colSpan: dJ ? 6 : 5, styles:{ halign:'right' } }, nfmt(c.nj)]],
+    columnStyles: dJ ? { 0:{ cellWidth:9 }, 2:{ cellWidth:13 }, 3:{ cellWidth:10 }, 4:{ cellWidth:24 }, 5:{ cellWidth:13 }, 6:{ cellWidth:26 } }
+                     : { 0:{ cellWidth:9 }, 2:{ cellWidth:14 }, 3:{ cellWidth:10 }, 4:{ cellWidth:26 }, 5:{ cellWidth:28 } },
+    didParseCell: align(dJ ? { 0:'center', 2:'center', 3:'center', 4:'right', 5:'right', 6:'right' } : { 0:'center', 2:'center', 3:'center', 4:'right', 5:'right' }) }));
   y = doc.lastAutoTable.finalY + 7;
-  sec('B. SPARE PART');
+  sec('B. SPARE PART', '(harga ' + basisLabel(pInc()) + ')');
   doc.autoTable(Object.assign({}, base, { startY:y,
-    head:[['No', 'Nama Part', 'No. Part', 'Ketersediaan', 'Qty', 'Harga (Rp)', 'Jumlah (Rp)']],
-    body: E.parts.length ? E.parts.map((p, n) => { const o = ordInfo(p.order); return [n + 1, p.name || '-', p.no || '', o.d ? o.l + ' ±' + o.d + ' hari' : o.l, p.qty, nfmt(p.price), nfmt(p.qty * p.price)]; }) : [['', '-', '', '', '', '', '']],
-    foot:[[{ content:'Subtotal Part', colSpan:6, styles:{ halign:'right' } }, nfmt(c.sp)]],
-    columnStyles:{ 0:{ cellWidth:9 }, 2:{ cellWidth:25 }, 3:{ cellWidth:38 }, 4:{ cellWidth:10 }, 5:{ cellWidth:23 }, 6:{ cellWidth:25 } },
-    didParseCell: align({ 0:'center', 4:'center', 5:'right', 6:'right' }) }));
+    head:[['No', 'Nama Part', 'No. Part', 'Ketersediaan', 'Qty', 'Harga (Rp)'].concat(dP ? ['Disc.'] : [], ['Jumlah (Rp)'])],
+    body: E.parts.length ? E.parts.map((p, n) => { const o = ordInfo(p.order); return [n + 1, p.name || '-', p.no || '', o.d ? o.l + ' ±' + o.d + ' hari' : o.l, p.qty, nfmt(p.price)].concat(dP ? [+p.disc ? pct(p.disc) : '-'] : [], [nfmt(lineAmt(p).n)]); }) : [['', '-', '', '', '', ''].concat(dP ? [''] : [], [''])],
+    foot:[[{ content:'Subtotal Part', colSpan: dP ? 7 : 6, styles:{ halign:'right' } }, nfmt(c.np)]],
+    columnStyles: dP ? { 0:{ cellWidth:8 }, 2:{ cellWidth:23 }, 3:{ cellWidth:33 }, 4:{ cellWidth:9 }, 5:{ cellWidth:21 }, 6:{ cellWidth:12 }, 7:{ cellWidth:23 } }
+                     : { 0:{ cellWidth:9 }, 2:{ cellWidth:25 }, 3:{ cellWidth:38 }, 4:{ cellWidth:10 }, 5:{ cellWidth:23 }, 6:{ cellWidth:25 } },
+    didParseCell: align(dP ? { 0:'center', 4:'center', 5:'right', 6:'right', 7:'right' } : { 0:'center', 4:'center', 5:'right', 6:'right' }) }));
   y = doc.lastAutoTable.finalY + 5;
   const eta = etaLine();
   if(eta){ doc.setFont('helvetica', 'bold'); doc.setFontSize(8.8); doc.setTextColor(20); doc.text(eta, M, y); y += 2; }
-  const T = [['Total Jasa', rp(c.sj)]];
-  if(c.dj) T.push(['Diskon Jasa ' + E.discJ + '%', '- ' + rp(c.dj)]);
-  T.push(['Total Spare Part', rp(c.sp)]);
-  if(c.dp) T.push(['Diskon Part ' + E.discP + '%', '- ' + rp(c.dp)]);
-  if(c.addPPN) T.push(['PPN ' + S.ppn + '%', rp(c.addPPN)]);
-  T.push(['TOTAL ESTIMASI', rp(c.total)]);
-  if(c.inclPPN) T.push(['Termasuk PPN ' + S.ppn + '%', rp(c.inclPPN)]);
-  doc.autoTable({ startY:y + 2, theme:'plain', tableWidth:84, margin:{ left:W - M - 84, right:M }, body:T,
-    styles:{ font:'helvetica', fontSize:8.8, cellPadding:1.3, textColor:20 }, columnStyles:{ 1:{ halign:'right' } },
-    didParseCell: d => { const k = d.row.raw[0];
-      if(k === 'TOTAL ESTIMASI'){ d.cell.styles.fontStyle = 'bold'; d.cell.styles.fontSize = 11.5; d.cell.styles.fillColor = [238,242,246]; d.cell.styles.cellPadding = 2.2; }
-      if(/^Termasuk/.test(k)){ d.cell.styles.textColor = 110; d.cell.styles.fontSize = 7.8; } },
-    didDrawCell: d => { if(d.row.raw[0] === 'TOTAL ESTIMASI' && d.column.index === 0){ doc.setDrawColor(20); doc.setLineWidth(0.5); doc.line(d.cell.x, d.cell.y, d.cell.x + 84, d.cell.y); } } });
+  if(c.dj || c.dp){ doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8); doc.setTextColor(20);
+    doc.text('Total diskon: ' + [c.dj ? 'jasa ' + rp(c.dj) : '', c.dp ? 'part ' + rp(c.dp) : ''].filter(Boolean).join(' · '), M, y + (eta ? 3 : 0)); y += eta ? 3 : 2; }
+  const TW = 120;
+  doc.autoTable({ startY:y + 3, theme:'plain', tableWidth:TW, margin:{ left:W - M - TW, right:M },
+    head:[['', 'Sebelum PPN', 'PPN ' + S.ppn + '%', 'Termasuk PPN']],
+    body: ppnRows(c).map((r, i) => [i === 2 ? 'TOTAL ESTIMASI' : r[0], nfmt(r[1]), nfmt(r[2]), i === 2 ? rp(r[3]) : nfmt(r[3])]),
+    styles:{ font:'helvetica', fontSize:8.8, cellPadding:1.6, textColor:20, lineColor:[222,222,222], lineWidth:{ bottom:0.2 } },
+    headStyles:{ fillColor:[238,242,246], fontStyle:'bold', fontSize:7.6, textColor:70 },
+    columnStyles:{ 0:{ cellWidth:30 }, 1:{ halign:'right' }, 2:{ halign:'right' }, 3:{ halign:'right' } },
+    didParseCell: d => { if(d.section === 'head' && d.column.index > 0) d.cell.styles.halign = 'right';
+      if(d.section === 'body' && d.row.index === 2){ d.cell.styles.fontStyle = 'bold'; d.cell.styles.fillColor = [238,242,246]; d.cell.styles.lineWidth = 0; if(d.column.index === 3) d.cell.styles.fontSize = 11.5; } },
+    didDrawCell: d => { if(d.section === 'body' && d.row.index === 2 && d.column.index === 0){ doc.setDrawColor(20); doc.setLineWidth(0.5); doc.line(d.cell.x, d.cell.y, d.cell.x + TW, d.cell.y); } } });
   y = doc.lastAutoTable.finalY + 6;
   doc.setFontSize(8.8); doc.setTextColor(20);
   const para = (label, text) => { const t = doc.splitTextToSize(text, W - 2 * M - 30); if(y + t.length * 4 > H - 20){ doc.addPage(); y = 18; }
@@ -878,7 +951,8 @@ function custMsg(url){
   L.push('Berikut estimasi biaya perbaikan body & paint kendaraan *' + modelName() + (E.type ? ' ' + E.type : '') + (E.plate ? ' (' + E.plate.toUpperCase() + ')' : '') + '*' + (S.co ? ' dari ' + S.co : '') + '.');
   L.push('');
   L.push('No. Estimasi: ' + numLabel(E));
-  L.push('Total Estimasi: *' + rp(c.total) + '*' + (c.inclPPN ? ' (termasuk PPN)' : ''));
+  L.push('Total Estimasi: *' + rp(c.total) + '* (termasuk PPN ' + S.ppn + '%)');
+  L.push('Sebelum PPN: ' + rp(c.dpp) + ' · PPN: ' + rp(c.ppn));
   if(etaLine()) L.push(etaLine());
   if(E.days) L.push('Lama pengerjaan: ' + E.days + ' hari kerja');
   L.push('');
@@ -950,17 +1024,14 @@ async function sendCustomer(){
 function docHTML(){
   const c = calc(E);
   const vUntil = S.valid ? fdate(addDays(E.date, +S.valid)) : '-';
-  const jobsRows = E.jobs.length ? E.jobs.map((j, n) => `<tr><td class="c">${n+1}</td><td>${esc(j.name)}</td><td class="c">${kindLabel(j.kind)}</td><td class="c">${j.qty}</td><td class="r">${nfmt(j.price)}</td><td class="r">${nfmt(j.qty*j.price)}</td></tr>`).join('') : '<tr><td colspan="6" class="c">-</td></tr>';
-  const partRows = E.parts.length ? E.parts.map((p, n) => `<tr><td class="c">${n+1}</td><td>${esc(p.name || '-')}</td><td>${esc(p.no || '')}</td><td>${esc(ordText(p.order))}</td><td class="c">${p.qty}</td><td class="r">${nfmt(p.price)}</td><td class="r">${nfmt(p.qty*p.price)}</td></tr>`).join('') : '<tr><td colspan="7" class="c">-</td></tr>';
+  const dJ = E.jobs.some(x => +x.disc), dP = E.parts.some(x => +x.disc);
+  const dcell = x => `<td class="r">${+x.disc ? pct(x.disc) : '-'}</td>`;
+  const jobsRows = E.jobs.length ? E.jobs.map((j, n) => `<tr><td class="c">${n+1}</td><td>${esc(j.name)}</td><td class="c">${kindLabel(j.kind)}</td><td class="c">${j.qty}</td><td class="r">${nfmt(j.price)}</td>${dJ ? dcell(j) : ''}<td class="r">${nfmt(lineAmt(j).n)}</td></tr>`).join('') : `<tr><td colspan="${dJ ? 7 : 6}" class="c">-</td></tr>`;
+  const partRows = E.parts.length ? E.parts.map((p, n) => `<tr><td class="c">${n+1}</td><td>${esc(p.name || '-')}</td><td>${esc(p.no || '')}</td><td>${esc(ordText(p.order))}</td><td class="c">${p.qty}</td><td class="r">${nfmt(p.price)}</td>${dP ? dcell(p) : ''}<td class="r">${nfmt(lineAmt(p).n)}</td></tr>`).join('') : `<tr><td colspan="${dP ? 8 : 7}" class="c">-</td></tr>`;
   const coLines = [S.addr, [S.tel && 'Telp. ' + S.tel, S.mail].filter(Boolean).join(' · ')].filter(Boolean).map(esc).join('<br>');
-  const tot = [];
-  tot.push(`<tr><td>Total Jasa</td><td>${rp(c.sj)}</td></tr>`);
-  if(c.dj) tot.push(`<tr><td>Diskon Jasa ${E.discJ}%</td><td>− ${rp(c.dj)}</td></tr>`);
-  tot.push(`<tr><td>Total Spare Part</td><td>${rp(c.sp)}</td></tr>`);
-  if(c.dp) tot.push(`<tr><td>Diskon Part ${E.discP}%</td><td>− ${rp(c.dp)}</td></tr>`);
-  if(c.addPPN) tot.push(`<tr><td>PPN ${S.ppn}%</td><td>${rp(c.addPPN)}</td></tr>`);
-  tot.push(`<tr class="g"><td>TOTAL ESTIMASI</td><td>${rp(c.total)}</td></tr>`);
-  if(c.inclPPN) tot.push(`<tr class="m"><td>Termasuk PPN ${S.ppn}%</td><td>${rp(c.inclPPN)}</td></tr>`);
+  const tot = [`<tr class="hd"><td></td><td>Sebelum PPN</td><td>PPN ${S.ppn}%</td><td>Termasuk PPN</td></tr>`];
+  ppnRows(c).forEach((r, i) => tot.push(`<tr class="${i === 2 ? 'g' : ''}"><td>${i === 2 ? 'TOTAL ESTIMASI' : r[0]}</td><td>${nfmt(r[1])}</td><td>${nfmt(r[2])}</td><td>${i === 2 ? rp(r[3]) : nfmt(r[3])}</td></tr>`));
+  const discLine = (c.dj || c.dp) ? `<p style="margin:6px 0 0;font-size:11.5px">Total diskon: ${[c.dj ? 'jasa ' + rp(c.dj) : '', c.dp ? 'part ' + rp(c.dp) : ''].filter(Boolean).join(' · ')}</p>` : '';
   return `<div class="doc">
   <div class="dh">
     <div class="co"><img class="dlp" src="${S.logo || LOGO_P}" alt=""><div><b>${esc(S.co || '')}</b>${coLines}</div></div>
@@ -973,12 +1044,13 @@ function docHTML(){
     <table><tr><td>Kendaraan</td><td>${esc(modelName())}${E.type ? ' ' + esc(E.type) : ''}</td></tr><tr><td>No. Polisi</td><td><b>${esc((E.plate||'-').toUpperCase())}</b></td></tr>
       <tr><td>Warna / Tahun</td><td>${esc(E.color || '-')} / ${esc(E.year || '-')}</td></tr><tr><td>No. Rangka / KM</td><td>${esc((E.vin||'-').toUpperCase())} / ${esc(E.km || '-')}</td></tr></table>
   </div>
-  <h4>A. JASA PERBAIKAN</h4>
-  <table class="t"><thead><tr><th class="c" style="width:28px">No</th><th>Uraian Pekerjaan</th><th class="c" style="width:64px">Jenis</th><th class="c" style="width:36px">Qty</th><th class="r" style="width:92px">Harga (Rp)</th><th class="r" style="width:100px">Jumlah (Rp)</th></tr></thead>
-  <tbody>${jobsRows}</tbody><tfoot><tr><td colspan="5" class="r">Subtotal Jasa</td><td class="r">${nfmt(c.sj)}</td></tr></tfoot></table>
-  <h4>B. SPARE PART</h4>
-  <table class="t"><thead><tr><th class="c" style="width:28px">No</th><th>Nama Part</th><th style="width:96px">No. Part</th><th style="width:120px">Ketersediaan</th><th class="c" style="width:32px">Qty</th><th class="r" style="width:92px">Harga (Rp)</th><th class="r" style="width:100px">Jumlah (Rp)</th></tr></thead>
-  <tbody>${partRows}</tbody><tfoot><tr><td colspan="6" class="r">Subtotal Part</td><td class="r">${nfmt(c.sp)}</td></tr></tfoot></table>
+  <h4>A. JASA PERBAIKAN <span style="font-weight:400;font-size:11px;color:var(--p-muted)">(harga ${basisLabel(jInc())})</span></h4>
+  <table class="t"><thead><tr><th class="c" style="width:28px">No</th><th>Uraian Pekerjaan</th><th class="c" style="width:64px">Jenis</th><th class="c" style="width:36px">Qty</th><th class="r" style="width:92px">Harga (Rp)</th>${dJ ? '<th class="r" style="width:48px">Disc.</th>' : ''}<th class="r" style="width:100px">Jumlah (Rp)</th></tr></thead>
+  <tbody>${jobsRows}</tbody><tfoot><tr><td colspan="${dJ ? 6 : 5}" class="r">Subtotal Jasa</td><td class="r">${nfmt(c.nj)}</td></tr></tfoot></table>
+  <h4>B. SPARE PART <span style="font-weight:400;font-size:11px;color:var(--p-muted)">(harga ${basisLabel(pInc())})</span></h4>
+  <table class="t"><thead><tr><th class="c" style="width:28px">No</th><th>Nama Part</th><th style="width:96px">No. Part</th><th style="width:120px">Ketersediaan</th><th class="c" style="width:32px">Qty</th><th class="r" style="width:92px">Harga (Rp)</th>${dP ? '<th class="r" style="width:48px">Disc.</th>' : ''}<th class="r" style="width:100px">Jumlah (Rp)</th></tr></thead>
+  <tbody>${partRows}</tbody><tfoot><tr><td colspan="${dP ? 7 : 6}" class="r">Subtotal Part</td><td class="r">${nfmt(c.np)}</td></tr></tfoot></table>
+  ${discLine}
   ${etaLine() ? `<p style="margin:6px 0 0;font-size:11.5px"><b>${esc(etaLine())}</b></p>` : ''}
   <table class="tot">${tot.join('')}</table>
   ${E.days ? `<p style="margin:10px 0 0">Estimasi lama pengerjaan: <b>${esc(E.days)} hari kerja</b></p>` : ''}
@@ -1017,13 +1089,13 @@ function renderPick(){
   const q = $('#pickQ').value.trim().toLowerCase();
   const terms = q.split(/\s+/).filter(Boolean);
   const m = E.model;
-  $('#pickLegend').innerHTML = `Kendaraan: <b>${esc(modelName())}</b>${refNote() ? ' (harga ' + esc(refNote()) + ')' : ''} · Harga sudah termasuk PPN 11% · <b>K+C</b> = perbaikan/ketok + cat · <b>G+C</b> = ganti + cat`;
+  $('#pickLegend').innerHTML = `Kendaraan: <b>${esc(modelName())}</b>${refNote() ? ' (harga ' + esc(refNote()) + ')' : ''} · Harga <b>${basisLabel(jInc())}</b> · <b>K+C</b> = perbaikan/ketok + cat · <b>G+C</b> = ganti + cat`;
   let html = '';
   if(pickSec === 'Semua' || pickSec === 'Jasa Tambahan Saya'){
     const cj = CJ.filter(x => terms.every(t => x.name.toLowerCase().includes(t)));
     if(cj.length || pickSec === 'Jasa Tambahan Saya'){
       html += `<div class="sec-h">Jasa Tambahan Saya</div>`;
-      html += cj.length ? cj.map(x => `<div class="pitem"><div class="pn">${esc(x.name)}</div><div class="pb"><button class="pbtn ${x.kind==='gc'?'gc':'kc'}" data-cj="${x.id}"><small>${kindLabel(x.kind)}</small><b>${rp(x.price)}</b></button></div></div>`).join('')
+      html += cj.length ? cj.map(x => `<div class="pitem"><div class="pn">${esc(x.name)}</div><div class="pb"><button class="pbtn ${x.kind==='gc'?'gc':'kc'}" data-cj="${x.id}"><small>${kindLabel(x.kind)}</small><b>${rp(cjPrice(x))}</b></button></div></div>`).join('')
         : `<div class="empty">${q ? 'Tidak ada jasa tambahan yang cocok dengan pencarian.' : 'Belum ada. Simpan jasa manual ke daftar agar muncul di sini.'}</div>`;
     }
   }
@@ -1031,7 +1103,7 @@ function renderPick(){
     let lastSec = null, count = 0;
     for(const it of ITEMS){
       if(pickSec !== 'Semua' && it.sec !== pickSec) continue;
-      const kc = it.kc[m] || 0, gc = it.gc[m] || 0;
+      const kc = toBasis(it.kc[m] || 0, jInc()), gc = toBasis(it.gc[m] || 0, jInc());
       if(!kc && !gc) continue;
       const hay = (it.code + ' ' + it.name + ' ' + it.sec).toLowerCase();
       if(!terms.every(t => hay.includes(t))) continue;
@@ -1057,7 +1129,7 @@ $('#pickSecs').addEventListener('click', e => { const b = e.target.closest('butt
 $('#pickList').addEventListener('click', e => {
   const tm = e.target.closest('#pickToManual'); if(tm){ const q = $('#pickQ').value.trim(); closeSheet('pick'); manualJobSheet(q); return; }
   const b = e.target.closest('button.pbtn'); if(!b) return;
-  if(b.dataset.cj){ const x = CJ.find(c => c.id === b.dataset.cj); if(x){ E.jobs.push({id:uid(), src:'manual', kind: x.kind === 'gc' ? 'gc' : 'kc', name:x.name, qty:1, price:x.price}); toast('Ditambahkan: ' + x.name + ' (' + kindLabel(x.kind) + ')'); } }
+  if(b.dataset.cj){ const x = CJ.find(c => c.id === b.dataset.cj); if(x){ E.jobs.push({id:uid(), src:'manual', kind: x.kind === 'gc' ? 'gc' : 'kc', name:x.name, qty:1, price:cjPrice(x)}); toast('Ditambahkan: ' + x.name + ' (' + kindLabel(x.kind) + ')'); } }
   else {
     const ref = +b.dataset.ref, k = b.dataset.k, it = ITEMS[ref];
     E.jobs.push({id:uid(), src:'pl', ref, kind:k, name:it.name, qty:1, price: plPrice(ref, k, E.model), ovr:false});
@@ -1074,19 +1146,19 @@ function manualJobSheet(prefill){
     <label class="f"><span>Qty</span><input type="number" id="mj-qty" value="1" min="1" inputmode="numeric"></label>
     <label class="f full"><span>Jenis pekerjaan</span><select id="mj-kind"><option value="kc">K+C (perbaikan/ketok + cat)</option><option value="gc">G+C (ganti + cat)</option></select></label>
     <label class="switch full"><input type="checkbox" id="mj-save" checked><span>Simpan ke <b>Jasa Tambahan Saya</b> agar bisa dipakai lagi</span></label>
-    <p class="note full" style="margin:0">${S.jinc ? 'Masukkan harga yang sudah termasuk PPN, sama seperti pricelist.' : 'Masukkan harga sebelum PPN.'}</p></div>`,
+    <p class="note full" style="margin:0">${jInc() ? 'Masukkan harga yang sudah termasuk PPN (sesuai pilihan di kartu Jasa).' : 'Masukkan harga sebelum PPN (sesuai pilihan di kartu Jasa).'}</p></div>`,
     [{label:'Batal', fn:()=>{}}, {label:'Tambahkan', cls:'pri', fn:() => {
       const name = $('#mj-name').value.trim(), price = pnum($('#mj-price').value), qty = Math.max(1, parseInt($('#mj-qty').value, 10) || 1), kind = $('#mj-kind').value;
       if(!name){ toast('Isi nama pekerjaan'); return false; }
       E.jobs.push({id:uid(), src:'manual', kind, name, qty, price});
-      if($('#mj-save').checked && !CJ.some(c => c.name.toLowerCase() === name.toLowerCase())){ CJ.push({id:uid(), name, price, kind}); saveCJ(); }
+      if($('#mj-save').checked && !CJ.some(c => c.name.toLowerCase() === name.toLowerCase())){ CJ.push({id:uid(), name, price, kind, inc: jInc()}); saveCJ(); }
       saveDraft(); renderAll(); toast('Jasa manual ditambahkan');
     }}]);
   const pi = $('#mj-price'); pi.addEventListener('blur', () => { pi.value = pi.value ? nfmt(pnum(pi.value)) : ''; });
 }
 $('#btnManualJob').addEventListener('click', () => manualJobSheet(''));
 $('#btnAddPart').addEventListener('click', () => {
-  E.parts.push({id:uid(), name:'', no:'', qty:1, price:0, order:'ready'}); saveDraft(); renderAll();
+  E.parts.push({id:uid(), name:'', no:'', qty:1, price:0, disc:0, order:'ready'}); saveDraft(); renderAll();
   const ins = document.querySelectorAll('#partList input[data-act="pname"]'); const last = ins[ins.length-1]; if(last) last.focus();
 });
 
@@ -1100,13 +1172,13 @@ function renderCJ(){
 function cjSheet(c){
   formSheet(c ? 'Ubah Jasa Tambahan' : 'Jasa Tambahan Baru', `<div class="grid">
     <label class="f full"><span>Nama pekerjaan</span><input type="text" id="cj-name" value="${esc(c ? c.name : '')}"></label>
-    <label class="f full"><span>Harga (Rp)</span><input type="text" id="cj-price" inputmode="numeric" value="${c ? nfmt(c.price) : ''}"></label>
+    <label class="f full"><span>Harga (Rp, ${c && c.inc === false ? 'sebelum' : 'termasuk'} PPN)</span><input type="text" id="cj-price" inputmode="numeric" value="${c ? nfmt(c.price) : ''}"></label>
     <label class="f full"><span>Jenis pekerjaan</span><select id="cj-kind"><option value="kc">K+C (perbaikan/ketok + cat)</option><option value="gc" ${c && c.kind==='gc'?'selected':''}>G+C (ganti + cat)</option></select></label></div>`,
     [{label:'Batal', fn:()=>{}}, {label:'Simpan', cls:'pri', fn:() => {
       const name = $('#cj-name').value.trim(); if(!name){ toast('Isi nama pekerjaan'); return false; }
       const price = pnum($('#cj-price').value);
       const kind = $('#cj-kind').value;
-      if(c){ c.name = name; c.price = price; c.kind = kind; } else CJ.push({id:uid(), name, price, kind});
+      if(c){ c.name = name; c.price = price; c.kind = kind; if(c.inc === undefined) c.inc = true; } else CJ.push({id:uid(), name, price, kind, inc: true});
       saveCJ(); toast('Tersimpan');
     }}]);
 }
